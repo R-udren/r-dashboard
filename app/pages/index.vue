@@ -6,22 +6,16 @@ import {
   CardHeader,
   CardTitle,
 } from "~/components/ui/card";
-import { FlickeringGrid } from "~/components/ui/flickering-grid";
 </script>
 
 <template>
   <landing-header class="sticky top-0 z-50" />
   <!-- Background Grid -->
-  <ClientOnly>
-    <FlickeringGrid
-      class="absolute top-0 left-0 w-full min-h-screen [mask-image:radial-gradient(500px_circle_at_center,white,transparent)] z-0 overflow-hidden"
-      :square-size="6"
-      :grid-gap="10"
-      color="#60A5FA"
-      :max-opacity="0.5"
-      :flicker-chance="0.1"
-    />
-  </ClientOnly>
+  <div
+    class="absolute items-center justify-center text-xl min-h-screen w-full top-0 overflow-hidden"
+  >
+    <NeuralBg :saturation="0.2" />
+  </div>
 
   <!-- Main Content -->
   <div class="relative z-10 min-h-screen w-full">
@@ -34,16 +28,13 @@ import { FlickeringGrid } from "~/components/ui/flickering-grid";
           <h1
             class="text-5xl md:text-7xl font-bold tracking-tight bg-gradient-to-r from-foreground via-foreground to-primary bg-clip-text text-transparent"
           >
-            Your Data,
-            <br />
-            Your Way
+            R-Dashboard
           </h1>
           <p
             class="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
           >
-            Transform your data into beautiful, interactive dashboards. Monitor,
-            analyze, and visualize your metrics with powerful tools designed for
-            modern teams.
+            Manage and visualize your data effortlessly with our user-friendly
+            dashboard solution.
           </p>
         </div>
 
