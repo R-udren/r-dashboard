@@ -21,15 +21,11 @@ import {
   <div class="relative z-10 min-h-screen w-full">
     <!-- Hero Section -->
     <section
-      class="flex flex-col items-center justify-center px-6 text-center min-h-screen"
+      class="flex flex-col items-center justify-start px-6 text-center min-h-screen mt-[30vh]"
     >
-      <div class="max-w-4xl space-y-8">
-        <div class="space-y-4">
-          <h1
-            class="text-5xl md:text-7xl font-bold tracking-tight bg-gradient-to-r from-foreground via-foreground to-primary bg-clip-text text-transparent"
-          >
-            R-Dashboard
-          </h1>
+      <div class="max-w-4xl space-y-10">
+        <div class="space-y-6">
+          <h1 class="text-5xl md:text-8xl font-bold">R-Dashboard</h1>
           <p
             class="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
           >
