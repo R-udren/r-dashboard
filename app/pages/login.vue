@@ -51,8 +51,10 @@ const handleEmailAuth = async () => {
     // Redirect on success
     navigateTo("/");
   } catch (err: any) {
+    console.error("Auth error:", err);
     error.value =
-      err.message ||
+      err?.message ||
+      err?.toString() ||
       (isSignUp.value ? "Failed to sign up" : "Failed to sign in");
   } finally {
     isLoading.value = false;
@@ -76,7 +78,10 @@ const handleGoogleLogin = async () => {
       callbackURL: "/",
     });
   } catch (err: any) {
-    error.value = err.message || "Failed to sign in with Google";
+    error.value =
+      err?.message || err?.toString() || "Failed to sign in with Google";
+    console.error("Google login error:", err);
+  } finally {
     isLoading.value = false;
   }
 };
@@ -90,7 +95,10 @@ const handleDiscordLogin = async () => {
       callbackURL: "/",
     });
   } catch (err: any) {
-    error.value = err.message || "Failed to sign in with Discord";
+    error.value =
+      err?.message || err?.toString() || "Failed to sign in with Discord";
+    console.error("Discord login error:", err);
+  } finally {
     isLoading.value = false;
   }
 };
@@ -100,7 +108,9 @@ const handleDiscordLogin = async () => {
   <div
     class="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-background"
   >
-    <Card class="border-border/50 bg-card/80 backdrop-blur-sm shadow-2xl w-sm">
+    <Card
+      class="relative z-10 border-border/50 bg-card/80 backdrop-blur-sm shadow-2xl w-sm"
+    >
       <CardHeader class="space-y-1 text-center">
         <CardTitle class="text-2xl font-bold tracking-tight">
           {{ isSignUp ? "Create account" : "Sign in" }}
@@ -108,6 +118,17 @@ const handleDiscordLogin = async () => {
       </CardHeader>
 
       <CardContent class="space-y-4">
+        <!-- Error Display at Top -->
+        <div
+          v-if="error"
+          class="rounded-md bg-destructive/10 border border-destructive/20 p-3 mb-2"
+        >
+          <p class="text-sm text-destructive flex items-center gap-2">
+            <Icon name="lucide:alert-circle" class="h-4 w-4 flex-shrink-0" />
+            <span>{{ error }}</span>
+          </p>
+        </div>
+
         <!-- Social Login Buttons -->
         <div class="grid gap-3">
           <Button
@@ -181,16 +202,6 @@ const handleDiscordLogin = async () => {
               required
               class="transition-all duration-200"
             />
-          </div>
-
-          <div
-            v-if="error"
-            class="rounded-md bg-destructive/10 border border-destructive/20 p-3"
-          >
-            <p class="text-sm text-destructive flex items-center gap-2">
-              <Icon name="lucide:alert-circle" class="h-4 w-4" />
-              {{ error }}
-            </p>
           </div>
 
           <Button

@@ -1,9 +1,16 @@
+<script setup lang="ts">
+import { FlickeringGrid } from "~/components/ui/flickering-grid";
+</script>
+
 <template>
-  <div
-    class="bg-neutral-950 min-w-screen min-h-screen flex items-center justify-center"
-  >
-    <div>
-      <h1 class="text-white text-4xl">INDEX</h1>
-    </div>
-  </div>
+  <ClientOnly>
+    <FlickeringGrid
+      class="relative inset-0 z-0 [mask-image:radial-gradient(500px_circle_at_center,white,transparent)] min-w-screen h-screen"
+      :square-size="6"
+      :grid-gap="10"
+      color="#60A5FA"
+      :max-opacity="0.5"
+      :flicker-chance="0.1"
+    />
+  </ClientOnly>
 </template>
